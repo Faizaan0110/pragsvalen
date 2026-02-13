@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pragati Arcade 🐾</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="bg-blobs">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+</div>
+<header class="topbar">
+<div class="brand">
+<div class="logo">🐾</div>
+<div class="brand-text">
+<div class="title">Pragati Arcade</div>
+<div class="subtitle">Pick a game, have a cute time ✨</div>
+</div>
+</div>
+<div class="top-actions">
+<button aria-pressed="true" class="pill" id="soundToggle" title="Toggle sounds">
+          🔊 Sound: ON
+        </button>
+<button class="pill" id="homeBtn" title="Back to menu">🏠 Menu</button>
+</div>
+</header>
+<main class="container">
+<!-- MENU -->
+<section class="screen active" id="screenMenu">
+<div class="card hero">
+<h1>Hi Pragati 💖</h1>
+<p>
+            Welcome to your tiny arcade. Choose what you want to play:
+          </p>
+<div class="menu-grid">
+<button class="menu-card" id="goMemory">
+<div class="mc-emoji">🧠🐶</div>
+<div class="mc-title">Memory Match</div>
+<div class="mc-desc">Flip cards, match cute animals, win sparkles.</div>
+</button>
+<button class="menu-card" id="goDressUp">
+<div class="mc-emoji">🎀🐻</div>
+<div class="mc-title">Dress-Up Pet</div>
+<div class="mc-desc">Pick a pet, colors &amp; accessories, download your creation.</div>
+</button>
+</div>
+<div class="note">
+           💞 Hey my love , I dont know how much fun this will be but I hope you enjoy it 💞
+          </div>
+</div>
+</section>
+<!-- MEMORY MATCH -->
+<section class="screen" id="screenMemory">
+<div class="card">
+<div class="row between">
+<div>
+<h2>Memory Match 🧠🐾</h2>
+<p class="muted">Match all pairs to unlock a cute message.</p>
+</div>
+<div class="row gap">
+<div class="stat">Moves: <span id="mmMoves">0</span></div>
+<div class="stat">Pairs: <span id="mmPairs">0</span>/<span id="mmTotalPairs">0</span></div>
+<button class="pill" id="mmRestart">🔁 Restart</button>
+</div>
+</div>
+<div class="mm-controls">
+<label class="select">
+              Difficulty:
+              <select id="mmDifficulty">
+<option value="easy">Easy (6 pairs)</option>
+<option selected="" value="medium">Medium (8 pairs)</option>
+<option value="hard">Hard (10 pairs)</option>
+</select>
+</label>
+<label class="select">
+              Theme:
+              <select id="mmTheme">
+<option selected="" value="animals">Animals</option>
+<option value="forest">Forest</option>
+<option value="ocean">Ocean</option>
+<option value="sweet">Sweets</option>
+</select>
+</label>
+</div>
+<div aria-label="Memory match board" class="mm-grid" id="mmGrid"></div>
+</div>
+<div aria-hidden="true" aria-modal="true" class="modal" id="mmWin" role="dialog">
+<div class="modal-card">
+<div class="big">🎉</div>
+<h3>I love you Pragati , I love you for everything , hamare chote ladhai , hamare backchodi , tu mujhe danti hai T-T , everything. So after spending all this years with me. </h3>
+<p class="muted" id="mmWinText"></p>
+<div class="row gap center">
+<button class="pill" id="mmPlayAgain">💞 Play again</button>
+<button class="pill ghost" id="mmToMenu">🏠 Menu</button>
+</div>
+</div>
+</div></section>
+<!-- DRESS UP -->
+<section class="screen" id="screenDressUp">
+<div class="card">
+<div class="row between">
+<div>
+<h2>Dress-Up Pet 🎀🐾</h2>
+<p class="muted">Make a cutie, then download it.</p>
+</div>
+<div class="row gap">
+<button class="pill" id="duRandom">🎲 Random</button>
+<button class="pill ghost" id="duReset">🧼 Reset</button>
+<button class="pill" id="duDownload">⬇️ Download</button>
+</div>
+</div>
+<div class="du-layout">
+<div class="du-canvas-wrap">
+<div aria-label="Dress up stage" class="du-stage" id="duStage">
+<img alt="Background" class="du-layer du-bg" id="duBgImg"/>
+<img alt="Pet" class="du-layer du-pet" id="duPetImg"/>
+<div aria-hidden="true" class="du-layer du-body-tint" id="duBodyTint"></div>
+<div aria-hidden="true" class="du-layer du-acc-wrap" id="duAccWrap"></div>
+<div class="du-tag" id="duNameTag">Pragati 💛</div>
+</div>
+<div class="du-caption">Made for Pragati 💛</div>
+</div>
+<div class="du-controls">
+<div class="control-block">
+<div class="control-title">Pet</div>
+<div class="pill-row">
+<button class="chip" data-pet="bear">🐻 Bear</button>
+<button class="chip" data-pet="cat">🐱 Cat</button>
+<button class="chip" data-pet="bunny">🐰 Bunny</button>
+<button class="chip" data-pet="fox">🦊 Fox</button>
+</div>
+</div>
+<div class="control-block">
+<div class="control-title">Colors</div>
+<label class="slider">
+                  Body:
+                  <input id="duBody" type="color" value="#ffd6e7"/>
+</label>
+<label class="slider">
+                  Accent:
+                  <input id="duAccent" type="color" value="#7c5cff"/>
+</label>
+<label class="slider">
+                  Fur Hue:
+                  <input id="duFur" max="360" min="0" step="1" type="range" value="0"/>
+<span class="mini" id="duFurVal">0°</span>
+</label>
+</div>
+<div class="control-block">
+<div class="control-title">Accessory</div>
+<div class="pill-row">
+<button class="chip" data-acc="none">🚫 None</button>
+<button class="chip" data-acc="bow">🎀 Bow</button>
+<button class="chip" data-acc="crown">👑 Crown</button>
+<button class="chip" data-acc="glasses">🤓 Glasses</button>
+<button class="chip" data-acc="flower">🌸 Flower</button>
+</div>
+<div class="acc-adjust">
+<label class="slider slider-step">
+                    X:
+                    <button aria-label="X minus" class="step-btn" id="duAccXMinus" type="button">−</button>
+<input class="num" id="duAccXNum" step="1" type="number" value="0"/>
+<button aria-label="X plus" class="step-btn" id="duAccXPlus" type="button">+</button>
+<input id="duAccX" max="100" min="-100" step="1" type="range" value="0"/>
+<span class="mini" id="duAccXVal">0%</span>
+</label>
+<label class="slider slider-step">
+                    Y:
+                    <button aria-label="Y minus" class="step-btn" id="duAccYMinus" type="button">−</button>
+<input class="num" id="duAccYNum" step="1" type="number" value="0"/>
+<button aria-label="Y plus" class="step-btn" id="duAccYPlus" type="button">+</button>
+<input id="duAccY" max="100" min="-100" step="1" type="range" value="0"/>
+<span class="mini" id="duAccYVal">0%</span>
+</label>
+<label class="slider slider-step">
+                    Scale:
+                    <button aria-label="Scale minus" class="step-btn" id="duAccSMinus" type="button">−</button>
+<input class="num" id="duAccSNum" step="1" type="number" value="100"/>
+<button aria-label="Scale plus" class="step-btn" id="duAccSPlus" type="button">+</button>
+<input id="duAccS" max="300" min="1" step="1" type="range" value="100"/>
+<span class="mini" id="duAccSVal">100%</span>
+</label>
+<label class="slider slider-step">
+                    Rotate:
+                    <button aria-label="Rotate minus" class="step-btn" id="duAccRMinus" type="button">−</button>
+<input class="num" id="duAccRNum" step="1" type="number" value="0"/>
+<button aria-label="Rotate plus" class="step-btn" id="duAccRPlus" type="button">+</button>
+<input id="duAccR" max="180" min="-180" step="1" type="range" value="0"/>
+<span class="mini" id="duAccRVal">0°</span>
+</label>
+</div>
+</div>
+<div class="control-block">
+<div class="control-title">Background</div>
+<div class="pill-row">
+<button class="chip" data-bg="pink">🌷 Pink</button>
+<button class="chip" data-bg="sky">☁️ Sky</button>
+<button class="chip" data-bg="mint">🍃 Mint</button>
+<button class="chip" data-bg="night">🌙 Night</button>
+</div>
+</div>
+<div class="control-block">
+<div class="control-title">Name Tag</div>
+<input class="text" id="duTag" maxlength="22" type="text" value="Pragati 💛"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="footer">
+<span>Built with 💛</span>
+</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
